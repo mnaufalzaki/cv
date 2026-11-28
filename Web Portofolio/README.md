@@ -11,16 +11,15 @@ Unduh Node.js versi LTS dari https://nodejs.org apabila belum terpasang.
 
 ## Menjalankan di lokal
 
-1. Ekstrak file ZIP.
-2. Buka Terminal, Command Prompt, atau terminal VS Code pada folder proyek.
-3. Jalankan:
+1. Buka Terminal, Command Prompt, atau terminal VS Code pada folder `Web Portofolio/`.
+2. Jalankan:
 
 ```bash
 npm install
 npm run dev
 ```
 
-4. Buka http://localhost:3000 di browser.
+3. Buka http://localhost:3000 di browser.
 
 Hentikan server dengan menekan `Ctrl+C` pada terminal.
 
@@ -57,8 +56,8 @@ Setelah itu jalankan kembali `npm run build`.
 
 ## Struktur halaman
 
-- `/` — beranda, pengalaman, pendidikan, proyek pilihan, skill, dan kontak.
-- `/projects/` — daftar lengkap proyek dengan tautan GitHub dan demo jika tersedia. LinkedIn tetap tersedia pada profil dan footer.
+- `/` : beranda, pengalaman, pendidikan, proyek pilihan, skill, dan kontak.
+- `/projects/` : daftar lengkap proyek dengan tautan GitHub dan demo jika tersedia. LinkedIn tetap tersedia pada profil dan footer.
 
 Website mendukung bahasa Inggris/Indonesia serta tema gelap/terang. Pilihan pengguna disimpan di browser menggunakan `localStorage`.
 
