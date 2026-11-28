@@ -45,4 +45,13 @@ export const personalSpaces: PersonalSpace[] = [
     },
     href: personalSpaceDestination("https://topgdp.naufalzaki.tech/", process.env.NEXT_PUBLIC_TOPGDP_PREVIEW_URL),
   },
+  {
+    slug: "consulting",
+    title: "Consulting Playbook",
+    description: {
+      en: "Case studies, data wrangling, and boardroom politics.",
+      id: "Studi kasus strategi, olah data, dan politik ruang direksi.",
+    },
+    href: personalSpaceDestination("https://consulting.naufalzaki.tech/", process.env.NEXT_PUBLIC_CONSULTING_PREVIEW_URL),
+  },
 ];
