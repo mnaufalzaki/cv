@@ -433,7 +433,7 @@ function HomeContent({ language }: { language: Language }) {
                 </span>
                 <span className="experience-toggle" aria-hidden="true">+</span>
               </summary>
-              <div className="experience-details">
+              <div className="experience-details" data-ascii="skip">
                 <ul>
                   {item.bullets.map((bullet) => (
                     <li key={bullet.en}>{localize(bullet, language)}</li>
@@ -457,7 +457,7 @@ function HomeContent({ language }: { language: Language }) {
         <article className="education-row">
           <span className="education-icon"><GraduationCap aria-hidden="true" /></span>
           <div>
-            <h3><MotionText text="Universitas Airlangga" /></h3>
+            <h3><MotionText text={language === "en" ? "Airlangga University" : "Universitas Airlangga"} /></h3>
             <p><MotionText text={language === "en" ? "Undergraduate · Information Systems" : "Sarjana (S1) · Sistem Informasi"} /></p>
           </div>
           <span>Jul 2024 — Jul 2028 <small>({language === "en" ? "Expected" : "Estimasi Lulus"})</small></span>
@@ -555,11 +555,31 @@ function ProjectRow({
         </div>
       </div>
       <div className="project-links">
-        <Button asChild size="sm" variant="outline">
-          <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${t.sourceLabel}: ${project.title}`}>
-            <GithubIcon aria-hidden="true" /> {t.source} <ArrowUpRight aria-hidden="true" />
-          </a>
-        </Button>
+        {project.githubLinks ? (
+          <div className="project-link-stack">
+            {project.githubLinks.map((item) => (
+              <div className="project-link-group" key={item.url}>
+                <span className="project-link-label">{item.label}</span>
+                <Button asChild size="sm" variant="outline">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${t.sourceLabel} (${item.label}): ${project.title}`}
+                  >
+                    <GithubIcon aria-hidden="true" /> {t.source} <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <Button asChild size="sm" variant="outline">
+            <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${t.sourceLabel}: ${project.title}`}>
+              <GithubIcon aria-hidden="true" /> {t.source} <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+        )}
         {project.demo && (
           <Button asChild size="sm" variant="default">
             <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`${t.demoLabel}: ${project.title}`}>

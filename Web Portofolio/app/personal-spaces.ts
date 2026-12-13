@@ -54,4 +54,13 @@ export const personalSpaces: PersonalSpace[] = [
     },
     href: personalSpaceDestination("https://consulting.naufalzaki.tech/", process.env.NEXT_PUBLIC_CONSULTING_PREVIEW_URL),
   },
+  {
+    slug: "keinginan",
+    title: "Keinginan",
+    description: {
+      en: "Short-term steps, long-term horizons, and active pursuits.",
+      id: "Rencana jangka pendek, jangka panjang, dan fokus yang sedang dikejar.",
+    },
+    href: personalSpaceDestination("https://keinginan.naufalzaki.tech/", process.env.NEXT_PUBLIC_KEINGINAN_PREVIEW_URL),
+  },
 ];

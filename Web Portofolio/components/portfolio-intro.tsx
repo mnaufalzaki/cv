@@ -116,7 +116,14 @@ export function PortfolioIntro({ children }: { children: React.ReactNode }) {
         finish();
       }, INTRO_RUNNING_TIMEOUT_MS);
       ascii = createAsciiReveal(site, {
-        preset: "decode",
+        preset: {
+          ramp: " .:-",
+          scramble: "01",
+          mode: "random",
+          color: "mono",
+          cells: [24, 16, 11, 8, 6],
+          tick: 60,
+        },
         duration: "cinematic",
         // Add roughly 300 ms to the original cinematic media transition.
         speed: 0.363,

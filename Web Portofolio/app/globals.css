@@ -866,6 +866,10 @@ html[data-theme="light"] .banner-code {
   padding: 0 20px 20px 54px;
 }
 
+.experience-item:not([open]) .experience-details {
+  display: none;
+}
+
 .experience-details ul {
   margin: 0 0 16px;
   padding-left: 20px;
@@ -1154,6 +1158,27 @@ html[data-theme="light"] .banner-code {
   align-items: center;
   gap: 6px;
   align-self: center;
+}
+
+.project-link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-link-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.project-link-label {
+  color: var(--muted-foreground);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .project-links a {
@@ -1586,6 +1611,12 @@ html[data-theme="light"] .banner-code {
   .project-links {
     grid-column: 2;
     flex-wrap: wrap;
+  }
+
+  .project-link-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .site-footer {

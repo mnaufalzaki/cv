@@ -5,6 +5,11 @@ export type LocalizedText = {
   id: string;
 };
 
+export type ProjectGithubLink = {
+  label: string;
+  url: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -13,6 +18,7 @@ export type Project = {
   year: string;
   tags: string[];
   github: string;
+  githubLinks?: ProjectGithubLink[];
   demo?: string;
   featured: boolean;
 };
@@ -242,16 +248,16 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "z-sharia",
-    title: "Z-Sharia: Gamified Islamic Finance Learning",
+    slug: "hebat-mcp",
+    title: "HEBAT MCP & Agent Skill",
     description: {
-      en: "A learning app concept and UI design for Muslim university students to explore Islamic economics and finance through short lessons, everyday cases, and quizzes. Includes seven screen mockups, a learning path, and gamification through XP, streaks, badges, and leagues. The project is at the concept and interface-design stage.",
-      id: "Konsep aplikasi dan desain antarmuka untuk membantu mahasiswa Muslim mempelajari ekonomi dan keuangan syariah melalui materi singkat, kasus sehari-hari, dan kuis. Mencakup tujuh rancangan layar, jalur belajar, serta gamifikasi melalui XP, streak, lencana, dan liga. Proyek berada pada tahap konsep dan desain antarmuka.",
+      en: "A read-only local MCP server and reusable Agent Skill bridging AI coding and chat agents with HEBAT UNAIR (Moodle LMS). Supports deadline prioritization, assignment breakdowns, submission history, and course material reading while storing campus credentials securely in macOS Keychain.",
+      id: "Server MCP lokal read-only dan Agent Skill yang menghubungkan agen AI dengan HEBAT UNAIR (LMS Moodle). Mendukung prioritas tenggat tugas, rincian instruksi tugas, riwayat pengumpulan, dan pembacaan materi kuliah dengan kredensial kampus tersimpan aman di macOS Keychain.",
     },
-    category: "Product Concept & UI/UX",
+    category: "AI Tooling & MCP",
     year: "2026",
-    tags: ["UI/UX Design", "User Flow", "Canva"],
-    github: `${personalRepositoryBase}/Z-Sharia`,
+    tags: ["Python", "MCP", "Agent Skills", "macOS Keychain"],
+    github: `${personalRepositoryBase}/HEBAT-UNAIR`,
     featured: true,
   },
   {
@@ -278,6 +284,10 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["Java", "Dart", "Flutter", "Prototype", "Web App", "PHP", "MySQL"],
     github: `${repositoryBase}/NusaCarbonWEB`,
+    githubLinks: [
+      { label: "Web", url: `${repositoryBase}/NusaCarbonWEB` },
+      { label: "Mobile", url: `${repositoryBase}/Nusa%20Carbon%20Mobile` },
+    ],
     featured: true,
   },
   {
@@ -307,6 +317,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "rossmann-sales-forecasting",
+    title: "Rossmann Sales Forecasting: Preprocessing & Feature Ablation",
+    description: {
+      en: "An empirical demand-forecasting study reproducing Albassam et al. (2026) across 7 tree-based models and 3 classical baselines on 1,115 Rossmann stores (844,338 operational rows). Evaluates 5 preprocessing pipelines (C1 to C5) and feature ablations under leak-free chronological splits, Diebold-Mariano significance tests, and SHAP interpretability.",
+      id: "Studi empiris peramalan permintaan ritel yang mereproduksi metodologi Albassam et al. (2026) pada 7 model tree-based dan 3 baseline klasik di 1.115 toko Rossmann (844.338 baris operasional). Mengevaluasi 5 konfigurasi preprocessing (C1 sampai C5) dan ablasi fitur dengan pembagian kronologis bebas kebocoran data, uji signifikansi Diebold-Mariano, dan interpretabilitas SHAP.",
+    },
+    category: "Data & ML",
+    year: "2026",
+    tags: ["Python", "XGBoost", "scikit-learn", "SHAP", "Time Series"],
+    github: `${repositoryBase}/Rossmann%20Sales%20Forecasting`,
+    featured: false,
+  },
+  {
     slug: "credit-default-risk-ai",
     title: "Credit Default Risk AI",
     description: {
@@ -320,6 +343,19 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "z-sharia",
+    title: "Z-Sharia: Gamified Islamic Finance Learning",
+    description: {
+      en: "A learning app concept and UI design for Muslim university students to explore Islamic economics and finance through short lessons, everyday cases, and quizzes. Includes seven screen mockups, a learning path, and gamification through XP, streaks, badges, and leagues. The project is at the concept and interface-design stage.",
+      id: "Konsep aplikasi dan desain antarmuka untuk membantu mahasiswa Muslim mempelajari ekonomi dan keuangan syariah melalui materi singkat, kasus sehari-hari, dan kuis. Mencakup tujuh rancangan layar, jalur belajar, serta gamifikasi melalui XP, streak, lencana, dan liga. Proyek berada pada tahap konsep dan desain antarmuka.",
+    },
+    category: "Product Concept & UI/UX",
+    year: "2026",
+    tags: ["UI/UX Design", "User Flow", "Canva"],
+    github: `${personalRepositoryBase}/Z-Sharia`,
+    featured: false,
+  },
+  {
     slug: "showup",
     title: "ShowUp: Daily Consistency Tracker",
     description: {
@@ -330,6 +366,45 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["HTML/CSS", "JavaScript", "Supabase", "PostgreSQL"],
     github: `${personalRepositoryBase}/ShowUp-Web`,
+    featured: false,
+  },
+  {
+    slug: "computer-networks-packet-tracer",
+    title: "Computer Networks Lab (Cisco Packet Tracer)",
+    description: {
+      en: "A collection of 11 Cisco Packet Tracer (.pkt) topologies and 5 practicum modules from UNAIR Computer Networks coursework, progressing from LAN setup and IPv4 subnetting to DHCP, static/dynamic routing, midterm, and final exams.",
+      id: "Kumpulan 11 topologi Cisco Packet Tracer (.pkt) dan 5 modul praktikum mata kuliah Jaringan Komputer UNAIR, mulai dari dasar LAN dan subnetting IPv4 hingga DHCP, routing statis dan dinamis, UTS, serta UAS.",
+    },
+    category: "Networking",
+    year: "2026",
+    tags: ["Cisco Packet Tracer", "Subnetting", "DHCP", "Routing"],
+    github: `${repositoryBase}/Computer%20Networks%20(Packet%20Tracer)`,
+    featured: false,
+  },
+  {
+    slug: "sistem-informasi-perpustakaan",
+    title: "Library Management System (Laravel & MySQL)",
+    description: {
+      en: "A full-stack Laravel 11 and MySQL (InnoDB) library management system built for Information Systems Analysis and Design coursework at UNAIR. Handles book and category catalogs, role-based access, multi-item borrowing and return workflows, automated overdue fine calculation, and Railway Nixpacks deployment.",
+      id: "Sistem informasi perpustakaan full-stack berbasis Laravel 11 dan MySQL (InnoDB) untuk mata kuliah Analisis dan Perancangan Sistem Informasi di UNAIR. Mengelola katalog buku dan kategori, akses berbasis peran, transaksi peminjaman dan pengembalian multi-buku, perhitungan denda keterlambatan otomatis, serta konfigurasi deploy Railway.",
+    },
+    category: "Full-Stack Web",
+    year: "2026",
+    tags: ["Laravel", "PHP", "MySQL", "Bootstrap", "Railway"],
+    github: `${repositoryBase}/Sistem%20Informasi%20Perpustakaan`,
+    featured: false,
+  },
+  {
+    slug: "jadwal-ujian-mobile",
+    title: "Jadwal Ujian Mobile",
+    description: {
+      en: "A cross-platform Flutter mobile application for managing university exam schedules on Android and iOS. Organizes grouped exam lists with filter chips, detailed exam views, local favorites persistence, and reminder tracking.",
+      id: "Aplikasi mobile lintas platform berbasis Flutter untuk mengelola jadwal ujian kuliah di Android dan iOS. Menyediakan daftar ujian terkelompok dengan filter chip, tampilan detail, penyimpanan favorit lokal, serta pengingat jadwal ujian.",
+    },
+    category: "Mobile App",
+    year: "2026",
+    tags: ["Flutter", "Dart", "Android", "iOS"],
+    github: `${repositoryBase}/Jadwal%20Ujian%20Mobile`,
     featured: false,
   },
   {
@@ -372,6 +447,19 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "deep-learning-classification",
+    title: "Deep Learning Classification",
+    description: {
+      en: "Supervised tabular classification using a TensorFlow Sequential Dense Neural Network with fixed random seeding (seed=42), StandardScaler preprocessing, confusion matrix diagnostics, and a technical report.",
+      id: "Klasifikasi tabular terawasi menggunakan TensorFlow Sequential Dense Neural Network dengan seed tetap (seed=42), preprocessing StandardScaler, diagnostik confusion matrix, dan laporan teknis.",
+    },
+    category: "Data & ML",
+    year: "2026",
+    tags: ["Python", "TensorFlow", "scikit-learn"],
+    github: `${repositoryBase}/Deep%20Learning%20Classification`,
+    featured: false,
+  },
+  {
     slug: "decision-tree-classification",
     title: "Decision Tree Classification",
     description: {
@@ -389,7 +477,7 @@ export const projects: Project[] = [
     title: "Imbalanced Data Handling",
     description: {
       en: "An academic exploration of techniques for preparing and learning from imbalanced datasets.",
-      id: "Eksplorasi teknik penanganan ketidakseimbangan data (*class imbalance*) dalam pemodelan machine learning.",
+      id: "Eksplorasi teknik penanganan ketidakseimbangan data (class imbalance) dalam pemodelan machine learning.",
     },
     category: "Fundamentals",
     year: "2026",
@@ -402,7 +490,7 @@ export const projects: Project[] = [
     title: "Feature Extraction & Selection",
     description: {
       en: "A practical study of reducing, extracting, and selecting useful features for modeling.",
-      id: "Studi rekayasa fitur (*feature engineering*) untuk reduksi dimensi dan pemilihan fitur optimal dalam pemodelan data.",
+      id: "Studi rekayasa fitur (feature engineering) untuk reduksi dimensi dan pemilihan fitur optimal dalam pemodelan data.",
     },
     category: "Fundamentals",
     year: "2026",
@@ -415,12 +503,51 @@ export const projects: Project[] = [
     title: "Data Normalization",
     description: {
       en: "A fundamentals exercise focused on normalization techniques and their role in data preparation.",
-      id: "Implementasi berbagai teknik normalisasi data sebagai tahapan penting dalam pra-pemrosesan data (*data preprocessing*).",
+      id: "Implementasi berbagai teknik normalisasi data sebagai tahapan penting dalam pra-pemrosesan data (data preprocessing).",
     },
     category: "Fundamentals",
     year: "2026",
     tags: ["Python", "Normalization", "Data Preparation"],
     github: `${repositoryBase}/Data%20Normalization`,
+    featured: false,
+  },
+  {
+    slug: "blockchain-simulation",
+    title: "Blockchain Simulation with Smart Contract",
+    description: {
+      en: "An educational blockchain implemented from scratch using only Python's standard library, modeling SHA-256 block chaining, Proof-of-Work mining, chain tampering validation, and smart contract transitions.",
+      id: "Simulasi blockchain edukatif yang dibangun dari nol hanya dengan pustaka standar Python, memodelkan rantai blok SHA-256, penambangan Proof-of-Work, validasi manipulasi data, dan transisi smart contract.",
+    },
+    category: "Fundamentals",
+    year: "2026",
+    tags: ["Python", "SHA-256", "Proof-of-Work", "Smart Contract"],
+    github: `${repositoryBase}/Blockchain%20Simulation`,
+    featured: false,
+  },
+  {
+    slug: "student-information-portal",
+    title: "Student Information Portal",
+    description: {
+      en: "A responsive single-page student information portal built with semantic HTML5, custom CSS3 layout, and vanilla JavaScript contact form validation, accompanied by technical PDF documentation.",
+      id: "Portal informasi mahasiswa satu halaman yang responsif menggunakan HTML5 semantik, tata letak CSS3 kustom, dan validasi formulir kontak JavaScript vanilla beserta dokumentasi teknis PDF.",
+    },
+    category: "Web Frontend",
+    year: "2026",
+    tags: ["HTML5", "CSS3", "JavaScript", "Frontend"],
+    github: `${repositoryBase}/Student%20Information%20Portal`,
+    featured: false,
+  },
+  {
+    slug: "oop-fundamentals-java-python",
+    title: "OOP Fundamentals (Java & Python)",
+    description: {
+      en: "Semester 2 and 3 Object-Oriented Programming practicum consolidating 19 Java OOP classes (abstract classes, interfaces, inheritance, polymorphism), console mini-games (TicTacToe and NimGame), and Python vector/matrix/3D array structures.",
+      id: "Praktikum Pemrograman Berorientasi Objek semester 2 dan 3 yang menghimpun 19 kelas OOP Java (abstract class, interface, pewarisan, polimorfisme), mini-game konsol (TicTacToe dan NimGame), serta struktur vektor, matriks, dan array 3D di Python.",
+    },
+    category: "Fundamentals",
+    year: "2026",
+    tags: ["Java", "Python", "OOP", "Design Patterns"],
+    github: `${repositoryBase}/OOP%20Fundamentals%20(Java%20%26%20Python)`,
     featured: false,
   },
 ];
